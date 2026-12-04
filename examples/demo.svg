@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1151" height="529" viewBox="0 0 1151 529" role="img" aria-label="Terminal: pq-half scan cloudflare.com">
+<rect width="1151" height="529" rx="8" fill="#0d0d0c"/>
+<rect width="1151" height="38" rx="8" fill="#171716"/>
+<rect y="30" width="1151" height="8" fill="#171716"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f57"/>
+<circle cx="42" cy="19" r="6" fill="#febc2e"/>
+<circle cx="60" cy="19" r="6" fill="#28c840"/>
+<text x="575" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#9a978f" text-anchor="middle">pq-half — scan cloudflare.com</text>
+<text x="24" y="53" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea"><tspan fill="#4caf7d" font-weight="bold">$ </tspan>./pq-half scan cloudflare.com --proof-bundle ./bundle-cloudflare</text>
+<text x="24" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea">pq-half scan cloudflare.com:443</text>
+<text x="24" y="91" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#f26522" font-weight="bold">overall grade: HYBRID-KEX-ONLY</text>
+<text x="24" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea">tls grade: HYBRID-KEX-ONLY</text>
+<text x="24" y="129" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea"></text>
+<text x="24" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea">role verdicts:</text>
+<text x="24" y="167" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea">  key-exchange: PQ -- P1 negotiated X25519MLKEM768 and P3 picked X25519MLKEM768, but the leaf certificate is not post-quantum signed.</text>
+<text x="24" y="186" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#9a978f">    evidence: P1: negotiated X25519MLKEM768</text>
+<text x="24" y="205" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#9a978f">    evidence: P2: negotiated X25519</text>
+<text x="24" y="224" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#9a978f">    evidence: P3: negotiated X25519MLKEM768</text>
+<text x="24" y="243" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea">  server-authentication: CLASSICAL -- Leaf certificate is signed with ECDSA-SHA256.</text>
+<text x="24" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#9a978f">    evidence: P5: leaf signature algorithm ECDSA-SHA256</text>
+<text x="24" y="281" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea">  client-authentication: NOT-REQUESTED -- The P5 handshake completed without the server requesting a client certificate.</text>
+<text x="24" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#9a978f">    evidence: P5: client-auth not-requested</text>
+<text x="24" y="319" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea">  signing: CLASSICAL -- Certificate chain has 2 certificate(s) and the leaf is signed with ECDSA-SHA256.</text>
+<text x="24" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#9a978f">    evidence: P5: leaf signature algorithm ECDSA-SHA256</text>
+<text x="24" y="357" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea"></text>
+<text x="24" y="376" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea">tls probes:</text>
+<text x="24" y="395" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea">  P1 hybrid-only: negotiated -- X25519MLKEM768</text>
+<text x="24" y="414" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea">  P2 classical-only: negotiated -- X25519</text>
+<text x="24" y="433" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea">  P3 preference: negotiated -- X25519MLKEM768</text>
+<text x="24" y="452" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea">  P4 tls12-legacy: negotiated -- X25519</text>
+<text x="24" y="471" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea">  P5 cert-chain: negotiated -- X25519MLKEM768 -- client-auth=NOT-REQUESTED</text>
+<text x="24" y="490" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ededea"></text>
+<text x="24" y="509" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#9a978f">fingerprint: 1f0e408d0ab342ceb1c3ab15f4c23cf413c4193fa46779b3bc876c54d3706848</text>
+</svg>

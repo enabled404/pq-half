@@ -13,6 +13,7 @@ coverage.html
 # Proof bundles produced by local runs (never commit live scan output)
 /proof-bundles/
 /bundles/
+/bundle-cloudflare/
 
 # Signing keys (never commit)
 /signing.key

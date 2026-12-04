@@ -54,8 +54,9 @@ go build -o pq-half ./cmd/pq-half
 ```sh
 pq-half scan <host> [--port 443] [--ssh] [--ssh-port 22]
                     [--timeout 10s] [--json] [--proof-bundle <dir>]
+                    [--signing-key <path>]
 pq-half verify <bundle.json|bundle-dir>
-pq-half lab [filter]
+pq-half lab [--filter <name>] [--json]
 pq-half version
 ```
 
@@ -63,6 +64,32 @@ pq-half version
 `UNKNOWN`, 1 on usage errors or when no probe could run at all.
 `verify` exits 0 and prints the fingerprint and verdict when the bundle
 is intact, non-zero with the exact mismatch otherwise.
+
+## Demo
+
+Thirty seconds, end to end. Real output from a run on 2026-12-05.
+The fingerprint changes on every run; the grade does not.
+
+![pq-half demo: scanning cloudflare.com](examples/demo.svg)
+
+```sh
+$ ./pq-half verify examples/proof-bundle-cloudflare
+bundle valid, fingerprint de4eb500bafba085b4ff495d6429ca71748aca8166b2b90bcbe62fae9dfa7008, verdict HYBRID-KEX-ONLY
+$ ./pq-half lab
+PASS lab-classical: expected CLASSICAL-ONLY, got CLASSICAL-ONLY
+PASS lab-hybrid-kex: expected HYBRID-KEX-ONLY, got HYBRID-KEX-ONLY
+PASS lab-silent-downgrade: expected SILENT-DOWNGRADE, got SILENT-DOWNGRADE
+PASS lab-classical-fallback: expected CLASSICAL-FALLBACK, got CLASSICAL-FALLBACK
+PASS lab-full-pq: expected FULL-PQ, got FULL-PQ
+PASS lab-ssh-classical: expected CLASSICAL-ONLY, got CLASSICAL-ONLY
+PASS lab-ssh-hybrid-kex: expected HYBRID-KEX-ONLY, got HYBRID-KEX-ONLY
+PASS lab-ssh-hybrid-kex-s3b: expected SILENT-DOWNGRADE, got SILENT-DOWNGRADE
+PASS lab-ssh-full-pq: expected FULL-PQ, got FULL-PQ
+```
+
+Per-case detail lines are omitted here; the full lab output is in
+[Ground-truth lab](#ground-truth-lab) below. Reproduce the whole demo
+yourself: `./examples/demo.sh`.
 
 ## Example: cloudflare.com
 
@@ -123,11 +150,12 @@ example.com, wikipedia.org, microsoft.com, github.com, apple.com,
 amazon.com. Every one negotiates X25519MLKEM768, still accepts a
 classical-only handshake, and still signs with a classical algorithm.
 A further host, sqlite.org, negotiated X25519MLKEM768 in P3 and P5
-(hybrid evidence) while P1 and P2 timed out, so its grade stayed
-`UNKNOWN`.
+(hybrid evidence) while P1 and P2 timed out on 2026-12-04, so its grade
+stayed `UNKNOWN` that day. Re-scanned on 2026-12-05, P1 and P2 both
+negotiate and sqlite.org grades `HYBRID-KEX-ONLY`.
 
-Re-verified 2026-12-05 before the v1.0.0 release: cloudflare.com still
-grades `HYBRID-KEX-ONLY` on a fresh live scan.
+Re-verified 2026-12-05 after the v1.0.0 release: all seven hosts above
+still grade `HYBRID-KEX-ONLY` on fresh live scans.
 
 A live classical-only endpoint was not obtained from the build
 environment. Every classical-only candidate tried (gnu.org, debian.org,
