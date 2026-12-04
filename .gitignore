@@ -1,0 +1,24 @@
+# Binaries and build output
+/pq-half
+/pq-half.exe
+*.test
+*.out
+/dist/
+
+# Coverage
+coverage.out
+coverage.html
+*.coverprofile
+
+# Proof bundles produced by local runs (never commit live scan output)
+/proof-bundles/
+/bundles/
+
+# Signing keys (never commit)
+/signing.key
+*.key
+
+# Editor / OS
+.DS_Store
+.idea/
+*.swp

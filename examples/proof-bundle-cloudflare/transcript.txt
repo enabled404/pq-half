@@ -1,0 +1,87 @@
+pq-half proof bundle transcript
+tool: pq-half v1.0.0-dev
+target: cloudflare.com (host cloudflare.com, port 443)
+started_at: 2026-12-04T14:49:03Z
+proxy: hatch-egress-proxy:3128 (HTTP CONNECT tunnel, byte-transparent after establishment)
+fingerprint: de4eb500bafba085b4ff495d6429ca71748aca8166b2b90bcbe62fae9dfa7008
+overall grade: HYBRID-KEX-ONLY
+tls grade: HYBRID-KEX-ONLY
+
+Role verdicts:
+- key-exchange: PQ -- P1 negotiated X25519MLKEM768 and P3 picked X25519MLKEM768, but the leaf certificate is not post-quantum signed.
+  evidence: P1: negotiated X25519MLKEM768
+  evidence: P2: negotiated X25519
+  evidence: P3: negotiated X25519MLKEM768
+- server-authentication: CLASSICAL -- Leaf certificate is signed with ECDSA-SHA256.
+  evidence: P5: leaf signature algorithm ECDSA-SHA256
+- client-authentication: NOT-REQUESTED -- The P5 handshake completed without the server requesting a client certificate.
+  evidence: P5: client-auth not-requested
+- signing: CLASSICAL -- Certificate chain has 2 certificate(s) and the leaf is signed with ECDSA-SHA256.
+  evidence: P5: leaf signature algorithm ECDSA-SHA256
+
+TLS probes:
+
+[P1] hybrid-only
+  outcome: negotiated
+  offered groups: X25519MLKEM768
+  negotiated group: X25519MLKEM768 (4588)
+  client_hello sha256: 1fa48a9ba9c2cd1a5c5029c143d0c0fad500d110605a6046a52a4f2cad4cca60
+  server_hello sha256: 1be17e6d139bd8eb37d1adeda6c0d502d20ed70c2100713aecf895fda9df60e3
+  duration_ms: 74
+
+[P2] classical-only
+  outcome: negotiated
+  offered groups: X25519
+  negotiated group: X25519 (29)
+  client_hello sha256: 88d8928dfd7f5186e2901e5e8e74e76a67399f027468bed867e8640e8e49d812
+  server_hello sha256: a151612a6f2fcef54079c3c6a0952bcbf8e8e20a9a1c014c71492997894e4f8a
+  duration_ms: 71
+
+[P3] preference
+  outcome: negotiated
+  offered groups: X25519MLKEM768, X25519
+  negotiated group: X25519MLKEM768 (4588)
+  client_hello sha256: f3a16f75b8335de3368f86b8c9836aaad75ce47a4ee0d1dcbc7f7b2755e73a14
+  server_hello sha256: 5a74ab6ecc2080b79bbf6ab954071ee7380fc7c4d7b3444c26bed8fc071c7dfe
+  duration_ms: 71
+
+[P4] tls12-legacy
+  outcome: negotiated
+  offered groups: X25519, secp256r1
+  negotiated group: X25519 (29)
+  client_hello sha256: eecb7e56d388f797c4217f44a0c687bf086cf244ba0eef9502568b249b9e88bb
+  server_hello sha256: c4f6da68b36ba21184de65e3e2da19b1c8ca4868d2b10f61a9f298ee83a78ef2
+  duration_ms: 72
+
+[P5] cert-chain
+  outcome: negotiated
+  offered groups: X25519MLKEM768, X25519
+  negotiated group: X25519MLKEM768 (4588)
+  error: client-auth=NOT-REQUESTED
+  client_hello sha256: 
+  duration_ms: 1153
+
+TLS certificate chain:
+  subject=CN=cloudflare.com issuer=CN=Hatch Sandbox Egress CA,O=Hatch signature=ECDSA-SHA256 public_key=ECDSA pq=false not_after=4096-01-01T00:00:00Z
+  subject=CN=Hatch Sandbox Egress CA,O=Hatch issuer=CN=Hatch Sandbox Egress CA,O=Hatch signature=ECDSA-SHA256 public_key=ECDSA pq=false not_after=4096-01-01T00:00:00Z
+TLS client auth: NOT-REQUESTED
+
+SSH probes:
+  (SSH not probed)
+
+Notes:
+- SSH FULL-PQ in v1 is advertisement-level only: x/crypto/ssh v0.59.0 does not
+  support the composite ssh-mldsa44-ed25519 host-key algorithm, so no v1
+  handshake can complete with such a host key (DESIGN.md section 5). The
+  bundle marks this with ssh_full_pq_handshake_completed: false in the SSH
+  role verdict detail; a completed handshake is never faked.
+- Per-probe .bin files carry the verbatim bytes: TLS ClientHello and
+  ServerHello records (P1–P4; P5 has none, crypto/tls does not expose
+  its ClientHello) and the SSH server KEXINIT payload (S1).
+- bundle.pcap: payload bytes are verbatim. ClientHello packets are
+  client->server, ServerHello and KEXINIT packets are server->client.
+- bundle.pcap: payload bytes are verbatim. L2/L3/L4 headers are synthesised:
+  the client ephemeral port and client IP are not recorded in ScanResult, so
+  the pcap uses client port 49152 and client IP 192.0.2.2 (TEST-NET-1) as
+  placeholders; the server IP is the resolved target address when DNS
+  succeeds, else 192.0.2.1.
