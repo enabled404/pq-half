@@ -1,4 +1,4 @@
-# pq-half — Design Contract (v1.0.0)
+# pq-half — Design Contract (v1.1.0)
 
 This document is the contract every package in this repo builds against.
 If code and this document disagree, the document wins unless the document
@@ -298,6 +298,10 @@ not as a pass". Do not invent a verdict.
 pq-half scan <host> [--port 443] [--ssh] [--ssh-port 22]
                     [--timeout 10s] [--json] [--proof-bundle <dir>]
                     [--signing-key <path>]
+pq-half gate <host> --min-grade <grade> [--port 443] [--ssh]
+                    [--ssh-port 22] [--timeout 10s] [--json]
+pq-half log append <bundle> [--log <file>]
+pq-half log verify [logfile]
 pq-half verify <bundle.json | bundle-dir>
 pq-half lab [--filter <name>] [--json]
 pq-half version
@@ -309,6 +313,14 @@ pq-half version
 - `scan` exits 0 when a grade was determined, 2 when the grade is
   UNKNOWN (probes could not determine it), 1 on usage/transport errors
   that prevented any probe from running.
+- `gate` exits 0 only when the host's overall grade meets or beats
+  `--min-grade` in the strictness order FULL-PQ > HYBRID-KEX-ONLY >
+  CLASSICAL-FALLBACK > SILENT-DOWNGRADE > CLASSICAL-ONLY. UNKNOWN and
+  unreachable hosts always fail. `--min-grade` is required.
+- `log append` verifies the bundle first (invalid bundles are
+  refused) and appends it to an append-only, hash-chained JSONL log
+  (default `~/.config/pq-half/log.jsonl`). `log verify` recomputes
+  the chain and names the exact broken entry, if any.
 - `lab` spins up the ground-truth lab (section 8), runs the full suite,
   and prints PASS/FAIL per case. Exit non-zero if any case fails.
 
@@ -397,16 +409,31 @@ section 6).
 - Every external claim in the README (e.g. "Cloudflare serves
   X25519MLKEM768") must cite the run that proved it, with the date.
 
-## 10. Proxies (HTTP CONNECT)
+## 10. Proxies (HTTP CONNECT) and vantage point
 
 When `HTTPS_PROXY` / `https_proxy` is set and the target is not
 loopback and does not match `NO_PROXY`, all probe connections tunnel
 through the proxy with an HTTP CONNECT request (`internal/dial`).
-After the proxy answers 200, the tunnel is byte-transparent: the
-proxy forwards the TCP stream verbatim, so the negotiated group, the
-certificate chain and the KEXINIT lists the prober observes are the
-target's, not the proxy's. The proxy host:port (never credentials) is
-recorded in `ScanResult.ProxyUsed` and in the bundle transcript, so a
-bundle always says how it was reached. Lab targets (127.0.0.1) always
-dial direct. A proxy that refuses CONNECT (non-200) surfaces as a
-transport error on the probe, never as a grade.
+A CONNECT tunnel is byte-transparent only when the proxy relays the
+TCP stream verbatim. An intercepting proxy terminates TLS itself, and
+then the negotiated group, the certificate chain and the KEXINIT lists
+the prober observes are the proxy's, not the target's. The proxy
+host:port (never credentials) is recorded in `ScanResult.ProxyUsed`
+and in the bundle transcript, so a bundle always says how it was
+reached — and a grade is only origin-attributable when the observed
+chain is the origin's. Lab targets (127.0.0.1) always dial direct. A
+proxy that refuses CONNECT (non-200) surfaces as a transport error on
+the probe, never as a grade.
+
+Correction, 2026-12-05: the build sandbox's egress proxy
+(`hatch-egress-proxy:3128`) intercepts TLS even on CONNECT tunnels.
+The Dec 4-5 live scans of cloudflare.com, example.com, wikipedia.org,
+microsoft.com, github.com, apple.com and amazon.com observed
+certificates re-issued by `CN=Hatch Sandbox Egress CA`, so those
+grades describe the proxy-terminated handshake, not the origins. The
+checked-in cloudflare bundle proves it: its `tls_cert_chain` is
+issued by that CA. Origin-attributable results from this sandbox exist
+only for hosts presenting a real origin chain (amazonaws.com and
+doubleclick.net in the census). The README's live-verification
+section was corrected the same day. The lab is unaffected: it runs
+against local servers, never through a proxy.

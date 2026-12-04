@@ -12,6 +12,34 @@ falls back to classical when the hybrid group disappears. One boolean
 separately: key exchange, server authentication, client authentication,
 and signing. Each grade ships with the evidence attached.
 
+## Why now
+
+On Dec 2, 2026, the ONCD, NSA, and CISA issued a joint statement on
+recent advances in cryptographic capabilities, urging industry and
+government to upgrade digital infrastructure to post-quantum
+cryptography expeditiously. On Dec 3, 2026, Cloudflare announced
+Project Quantum Leap: fully post-quantum by the end of 2027, moved up
+from 2029, with 73% of human connections already using post-quantum
+key exchange. The hard half, Cloudflare says, is authentication, not
+key exchange.
+
+That is exactly the half nobody can measure with a yes/no check. The
+first census run with this tool across the Tranco top 100 found 0
+fully post-quantum hosts among the 33 that returned a result: 2
+confirmed hybrid-key-exchange-only against their real origin
+certificates, 30 more looking hybrid from behind a TLS-intercepting
+proxy, 1 undetermined, and 67 unreachable from the sandbox that ran
+it. The full methodology, including the proxy caveat, is in
+[census/CENSUS.md](census/CENSUS.md).
+
+Claims are cheap in a migration year. This tool exists to make them
+checkable: `pq-half gate` enforces a minimum grade in CI, and
+`pq-half log` keeps a tamper-evident record of the proof bundles
+behind a claim. Sources: [Cloudflare, Project Quantum Leap, Dec 3,
+2026](https://blog.cloudflare.com/project-quantum-leap); [ONCD, NSA,
+and CISA joint statement, Dec 2,
+2026](https://www.nsa.gov/DesktopModules/ArticleCS/Print.aspx?PortalId=75&ModuleId=12594&Article=4662453).
+
 ## What it does
 
 Given a host, pq-half runs a scripted adversarial handshake matrix and
@@ -55,6 +83,10 @@ go build -o pq-half ./cmd/pq-half
 pq-half scan <host> [--port 443] [--ssh] [--ssh-port 22]
                     [--timeout 10s] [--json] [--proof-bundle <dir>]
                     [--signing-key <path>]
+pq-half gate <host> --min-grade <grade> [--port 443] [--ssh]
+                    [--ssh-port 22] [--timeout 10s] [--json]
+pq-half log append <bundle> [--log <file>]
+pq-half log verify [logfile]
 pq-half verify <bundle.json|bundle-dir>
 pq-half lab [--filter <name>] [--json]
 pq-half version
@@ -62,13 +94,18 @@ pq-half version
 
 `scan` exits 0 when a grade was determined, 2 when the grade is
 `UNKNOWN`, 1 on usage errors or when no probe could run at all.
-`verify` exits 0 and prints the fingerprint and verdict when the bundle
-is intact, non-zero with the exact mismatch otherwise.
+`gate` exits 0 only when the host's grade meets the minimum, 1
+otherwise. `verify` exits 0 and prints the fingerprint and verdict when
+the bundle is intact, non-zero with the exact mismatch otherwise.
+`log verify` exits 0 when the chain is intact (a missing or empty log
+verifies as 0 entries), non-zero naming the broken entry otherwise.
 
 ## Demo
 
 Thirty seconds, end to end. Real output from a run on 2026-12-05.
-The fingerprint changes on every run; the grade does not.
+The fingerprint changes on every run; the grade does not. The scan in
+this demo was observed through the build sandbox's egress proxy; see
+Live verification below for what that means for attribution.
 
 ![pq-half demo: scanning cloudflare.com](examples/demo.svg)
 
@@ -96,6 +133,12 @@ yourself: `./examples/demo.sh`.
 Real run, 2026-12-04. Cloudflare negotiates hybrid key exchange, still
 accepts classical-only, and still signs with ECDSA. That is exactly what
 `HYBRID-KEX-ONLY` means.
+
+One correction: this run was observed through the build sandbox's
+egress proxy, which terminates TLS. The leaf the tool saw was issued
+by `CN=Hatch Sandbox Egress CA`, not by Cloudflare, so this output
+grades the handshake the sandbox could observe, not Cloudflare's
+origin. See Live verification below.
 
 ```
 $ pq-half scan cloudflare.com --proof-bundle ./bundle-cloudflare
@@ -143,19 +186,125 @@ $ pq-half scan cloudflare.com --json | python3 -c "import json,sys; d=json.load(
 HYBRID-KEX-ONLY
 ```
 
+## CI gate: `pq-half gate`
+
+`gate` runs the same scan as `scan` and exits 0 only when the host's
+overall grade meets or beats `--min-grade` in the strictness order
+`FULL-PQ` > `HYBRID-KEX-ONLY` > `CLASSICAL-FALLBACK` >
+`SILENT-DOWNGRADE` > `CLASSICAL-ONLY`. `UNKNOWN` always fails the gate,
+and so does a host the scan could not reach at all (reported as
+`UNREACHABLE`). `--min-grade` is required; only the five real grades
+are accepted. `--port`, `--ssh`, `--ssh-port`, and `--timeout` work as
+on `scan`, and `--json` prints the machine-readable result instead of
+the one-line verdict.
+
+Real run, 2026-12-05. example.com grades `HYBRID-KEX-ONLY` as observed
+from the build sandbox (proxy-terminated handshake; see Live
+verification), so it passes that minimum and fails `FULL-PQ`. The CI
+dogfood job below runs on GitHub's own runners, not behind this proxy,
+so its result is a genuine origin measurement.
+
+```
+$ pq-half gate example.com --min-grade HYBRID-KEX-ONLY
+GATE PASS: example.com grades HYBRID-KEX-ONLY, meets minimum HYBRID-KEX-ONLY
+$ pq-half gate example.com --min-grade FULL-PQ
+GATE FAIL: example.com grades HYBRID-KEX-ONLY, below minimum FULL-PQ
+$ pq-half gate example.com --min-grade HYBRID-KEX-ONLY --json
+{
+  "host": "example.com",
+  "grade": "HYBRID-KEX-ONLY",
+  "min_grade": "HYBRID-KEX-ONLY",
+  "pass": true,
+  "reason": "grades HYBRID-KEX-ONLY, meets minimum HYBRID-KEX-ONLY"
+}
+```
+
+The CI workflow dogfoods this: `.github/workflows/ci.yml` builds the
+binary and runs `pq-half gate example.com --min-grade
+HYBRID-KEX-ONLY` on every push and pull request. The gate is also
+tested against the lab servers (`lab-full-pq` passes, `lab-classical`
+fails at a `HYBRID-KEX-ONLY` minimum, `UNKNOWN` and unreachable hosts
+fail).
+
+## Transparency log: `pq-half log`
+
+Do not trust a post-quantum claim. Check the log.
+
+`pq-half log` keeps an append-only, hash-chained JSONL log of proof
+bundles at `~/.config/pq-half/log.jsonl` by default (the same config
+directory as the signing key). Each entry records the bundle
+fingerprint, grade, host, and timestamp, plus the previous entry's
+hash and the entry hash. The entry hash is SHA-256 over the canonical
+JSON of the entry with the entry hash itself removed, so it covers
+every other field including the previous hash. Changing any byte of
+any entry breaks that entry's hash, and changing a hash breaks the
+link to the next entry.
+
+`log append` verifies the bundle first with the same logic as
+`pq-half verify` and refuses invalid bundles; nothing invalid is ever
+logged. Appending onto a log whose existing chain does not verify is
+also refused. `log verify` recomputes the whole chain, prints the
+entry count, and on any break reports the exact entry index and what
+mismatched. A missing or empty log verifies as 0 entries, not an
+error: there is simply nothing logged yet. `--log <file>` overrides
+the log path on `append`; `verify` takes an optional logfile argument.
+
+Real run, 2026-12-05, appending the checked-in cloudflare bundle:
+
+```
+$ pq-half log append examples/proof-bundle-cloudflare --log /tmp/demo-log.jsonl
+appended entry 0 to /tmp/demo-log.jsonl: fingerprint de4eb500bafba085b4ff495d6429ca71748aca8166b2b90bcbe62fae9dfa7008, grade HYBRID-KEX-ONLY, host cloudflare.com
+$ pq-half log verify /tmp/demo-log.jsonl
+log valid: 1 entry
+```
+
+One byte changed in that entry (the host, `cloudflare.com` to
+`cloudflareXcom`) and the chain no longer verifies:
+
+```
+$ pq-half log verify /tmp/demo-log-tampered.jsonl
+pq-half log verify: transparency: entry 0: entry hash mismatch: stored e95481ce8fb9f01ff83758d6e06c34e533573c460122ab868d44462135fddbf9, computed ffbcd91faf06dae51a2a0b52749f40a5fc72a9eb90e014cc3f35f0d7ed350d46
+```
+
+The log records what was claimed and when. It does not make the claim
+true: a bundle in the log is only as good as the bundle itself, which
+is what `pq-half verify` checks. The log's job is narrower, to make a
+changed claim detectable after the fact.
+
 ## Live verification (2026-12-04)
 
-Seven public hosts graded live, all `HYBRID-KEX-ONLY`: cloudflare.com,
-example.com, wikipedia.org, microsoft.com, github.com, apple.com,
-amazon.com. Every one negotiates X25519MLKEM768, still accepts a
-classical-only handshake, and still signs with a classical algorithm.
-A further host, sqlite.org, negotiated X25519MLKEM768 in P3 and P5
-(hybrid evidence) while P1 and P2 timed out on 2026-12-04, so its grade
-stayed `UNKNOWN` that day. Re-scanned on 2026-12-05, P1 and P2 both
-negotiate and sqlite.org grades `HYBRID-KEX-ONLY`.
+Correction, 2026-12-05: the live scans below were run from a build
+sandbox whose egress proxy (`hatch-egress-proxy:3128`) intercepts TLS
+even on HTTP CONNECT tunnels. The certificates the tool saw were
+re-issued by the proxy (`CN=Hatch Sandbox Egress CA`), not the
+origins' real certificates. That is proven by the checked-in bundle
+itself: `examples/proof-bundle-cloudflare/bundle.json` records
+`proxy_used: hatch-egress-proxy:3128` and a `tls_cert_chain` issued
+by that CA. So the grades below describe the handshake the sandbox
+could observe, not the origins. The tool graded the observed
+handshake correctly; the attribution to the origins was wrong, and
+this section now says so.
 
-Re-verified 2026-12-05 after the v1.0.0 release: all seven hosts above
-still grade `HYBRID-KEX-ONLY` on fresh live scans.
+What was observed, Dec 4-5: seven hosts all graded `HYBRID-KEX-ONLY`
+on the observed handshake — cloudflare.com, example.com,
+wikipedia.org, microsoft.com, github.com, apple.com, amazon.com.
+Every observed handshake negotiated X25519MLKEM768, still accepted a
+classical-only handshake, and presented a classically signed leaf
+(the proxy's re-issued ECDSA leaf). sqlite.org negotiated
+X25519MLKEM768 in P3 and P5 while P1 and P2 timed out on Dec 4, so
+its grade stayed `UNKNOWN` that day; re-scanned Dec 5, P1 and P2 both
+negotiate and it grades `HYBRID-KEX-ONLY` on the observed handshake.
+
+Origin-attributable results from this sandbox exist only where the
+observed chain is the origin's real chain. In the census run that is
+2 of the top 100: amazonaws.com (leaf issued by Amazon RSA 2048 S22)
+and doubleclick.net (leaf issued by Google Trust Services WE2), both
+`HYBRID-KEX-ONLY`. Everything else in this section is a
+proxy-terminated observation, consistent with — but not proof of —
+origin hybrid support. Run pq-half from an unproxied network for
+origin-attributable results; see the census methodology in
+[census/CENSUS.md](census/CENSUS.md) and the vantage-point limit in
+What v1 does not do below.
 
 A live classical-only endpoint was not obtained from the build
 environment. Every classical-only candidate tried (gnu.org, debian.org,
@@ -171,6 +320,19 @@ alert 40 and P2 negotiates X25519, and the grade comes out
 SSH live verification was also blocked in the build environment: the
 sandbox proxy only allows CONNECT to port 443, so github.com:22 could
 not be reached. The lab proves the SSH grades.
+
+## Census: Tranco top 100 (2026-12-05)
+
+The first census run: pq-half v1.0.0 against the Tranco top 100
+(list dated 2026-12-03). 0 hosts fully post-quantum. 2 confirmed
+hybrid-key-exchange-only against their real origin certificates
+(amazonaws.com, doubleclick.net). 30 more graded hybrid-key-exchange-
+only on proxy-terminated handshakes. 1 undetermined (googleapis.com,
+partial result). 67 unreachable from the sandbox. No silent downgrade
+was found anywhere in the sample. Full methodology, distribution, and
+the proxy caveat: [census/CENSUS.md](census/CENSUS.md).
+Machine-readable results: [census/results.json](census/results.json).
+Reproduce it from a normal network: `census/run.sh`.
 
 ## Ground-truth lab
 
@@ -247,14 +409,22 @@ every derivation in the probe error text.
 
 When `HTTPS_PROXY` or `https_proxy` is set and the target is not
 loopback and does not match `NO_PROXY`, probe connections tunnel
-through the proxy with an HTTP CONNECT request. After the proxy answers
-200 the tunnel is byte-transparent: the proxy forwards the TCP stream
-verbatim, so the negotiated group, the certificate chain, and the
-KEXINIT lists are the target's, not the proxy's. The proxy host and
-port (never credentials) are recorded in the bundle as `proxy_used`.
+through the proxy with an HTTP CONNECT request. A CONNECT tunnel is
+byte-transparent only when the proxy relays the TCP stream verbatim.
+An intercepting proxy terminates TLS itself, and then the negotiated
+group, the certificate chain, and the KEXINIT lists are the proxy's,
+not the target's — which is exactly what the build sandbox's egress
+proxy does (see Live verification). The proxy host and port (never
+credentials) are recorded in the bundle as `proxy_used`, so a grade
+is always auditable back to its vantage point.
 
 ## What v1 does not do
 
+- A grade describes the handshake the tool observed. Behind a
+  TLS-intercepting proxy, that handshake is the proxy's, not the
+  origin's. Every bundle and JSON result records `proxy_used`, so the
+  vantage point is auditable. For origin-attributable results, run
+  from an unproxied network.
 - SSH client authentication is not probed.
 - SSH `FULL-PQ` is advertisement-level only. x/crypto/ssh v0.59.0 does
   not support the composite ssh-mldsa44-ed25519 host-key algorithm, so

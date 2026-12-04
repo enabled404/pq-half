@@ -18,7 +18,7 @@ import (
 )
 
 // Version is the tool version stamped on every ScanResult.
-const Version = "v1.0.0"
+const Version = "v1.1.0"
 
 // Options controls one scan run.
 type Options struct {

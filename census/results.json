@@ -1,0 +1,1302 @@
+[
+  {
+    "host": "google.com",
+    "rank": 1,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "c6668c40004c36e4140dd561f62d9d4912de551512703e0463584c688bdbc140",
+    "error": null
+  },
+  {
+    "host": "cloudflare.com",
+    "rank": 2,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "41e70949a3ca4feadd1718d4be86c5f150c2ed31f842c8db4dcca2293b837719",
+    "error": null
+  },
+  {
+    "host": "amazonaws.com",
+    "rank": 3,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "732f009adf6933b71fc175193d51c4bf41c7ab8d103e22fa04a94839d73ad9de",
+    "error": null
+  },
+  {
+    "host": "facebook.com",
+    "rank": 4,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "eac1698df6fa9d649eb4a9bf12b0c47f0071b8731ecda0a6340b11f33c7f931f",
+    "error": null
+  },
+  {
+    "host": "fbcdn.net",
+    "rank": 5,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "c58d435c9cd130ee2e32921f7602c352ce8d6b41fb379f1916ed63ccae1df6de",
+    "error": null
+  },
+  {
+    "host": "ezviz7.com",
+    "rank": 6,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "2721b394af145b6422f032975854bb09516ead1b978d63bd300e172cf0ca9d2b",
+    "error": "4 probe(s) timed out at 10s; 1 transport-error; no probe produced a result"
+  },
+  {
+    "host": "gstatic.com",
+    "rank": 7,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "ec31aec7d4d5d6ad695ca0f2d0a36b14f606727c44b10898193cd2cab07dc561",
+    "error": null
+  },
+  {
+    "host": "microsoft.com",
+    "rank": 8,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "fe193a81b39a29985ecf9c205ee2e2ad7f2c5771ec3492999082ef573c0ff9f4",
+    "error": null
+  },
+  {
+    "host": "googleapis.com",
+    "rank": 9,
+    "grade": "UNKNOWN",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "1ab87170958b89b1a2f39c596c0a5cb0740c9f3df94adabe0d279097c1ac1f33",
+    "error": "1 probe(s) negotiated; 4 timed out at 10s; 0 transport-error; no overall grade determinable"
+  },
+  {
+    "host": "youtube.com",
+    "rank": 10,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "daadd031ccd57ec5a3e6e6dfc4798a4d34a84e52c1b6d9a6d891cedf56353f83",
+    "error": null
+  },
+  {
+    "host": "akamai.net",
+    "rank": 11,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "90b248ba5b6daeff9b4be5379e266aa0414851f5ae310db5cb3a53188c0baf34",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "apple.com",
+    "rank": 12,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "e1247151ac7db54d04a4eed18a8b4ec74c0eb6f8ce0b679917ba0812a7382783",
+    "error": null
+  },
+  {
+    "host": "instagram.com",
+    "rank": 13,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "37702fbf82e640dfb9a0f27a138a70924457734985b0743693650fcf87c9322f",
+    "error": null
+  },
+  {
+    "host": "hicloudcam.com",
+    "rank": 14,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "2f2f4643fcf87cfed316db8cb202234355ea1aff13aff52cc3b213ee38eac61d",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "akamaiedge.net",
+    "rank": 15,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "3284f23d9a22b7715a865d05a24b920fea02f8c9e6b2fc55c93cee3bf1cedacd",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "linkedin.com",
+    "rank": 16,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "331b567a0b231e8d9760c176d729fb42fd60b5f1ded25f66ea818a817f12558a",
+    "error": null
+  },
+  {
+    "host": "azure.com",
+    "rank": 17,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "73f561f65112f1394198025a329eebe90668e804f1c85f255a38377b35eb108d",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "twitter.com",
+    "rank": 18,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "9d9a2e6359b102b1ab96b2b304d1956fd7444fdbd6b1e9d233da823bcf6910d9",
+    "error": null
+  },
+  {
+    "host": "appsflyersdk.com",
+    "rank": 19,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "a90c082949db80eddfada1d7f03a73810a9ece8e27361118c71dab811cfd1ec8",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "akadns.net",
+    "rank": 20,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "6667a3b169807eb3f664a7742f0d073b0ec1fc517f166a930351cc5887ed427b",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "mail.ru",
+    "rank": 21,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "b0854f0c356b5c363a4f9bfd59e2f50001fb08c0c80790615d39b88f01a1da64",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "googlevideo.com",
+    "rank": 22,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "ed54b890f2bc115887a1c36a413fec481a8aa83c74f2234d5d402e3d6aa0a11c",
+    "error": null
+  },
+  {
+    "host": "googletagmanager.com",
+    "rank": 23,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "3c2d264cca9c36791cd6b81aabf5e8d57b754888862664b9a40b6cb5f90cad55",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "cloudfront.net",
+    "rank": 24,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "74a2a575deb9cf19900db5e3012891f1925d5a4fd85d4fcf2e985cdfa34aa6a8",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "office.com",
+    "rank": 25,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "b7fafb22bc49d046db3616fd8867f20881af879a74b57566e02e27e5f426c7a3",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "domaincontrol.com",
+    "rank": 26,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "591f934f9c34e916f8972a054cb689db000103df468d710a07db9ef55f3607cb",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "amazon.com",
+    "rank": 27,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "ae1b2a83fde93c6d4ca46bd910f872e11e8c6d08b408c25188e845cb3ff0088e",
+    "error": null
+  },
+  {
+    "host": "live.com",
+    "rank": 28,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "0c00ec7c556b3000648a9d14deadd9146ee976ca91259e89fef547c8989611ff",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "sharepoint.com",
+    "rank": 29,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "cb41c6a7862bda2d3a1b4517087ea12989fa6448f18fc03ccb370adf5683bce8",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "gwfb.net",
+    "rank": 30,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "bb7b417826307b456fda49b513f9ca3bdadaec74aa9d39e4c5603e09131882b1",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "aaplimg.com",
+    "rank": 31,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "e96eafccb72624198cd2f52cb0f1fb5f01c18da93972604329488db00cc5e145",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "cloud.microsoft",
+    "rank": 32,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "17cd61a961468c1133c30901f4967ce855f39e1b73727d2b8171c652fada1081",
+    "error": null
+  },
+  {
+    "host": "dzen.ru",
+    "rank": 33,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "43bbf83f410193e5da1149c0e8be6478b029464f608d6e5546354631008d6e4e",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "github.com",
+    "rank": 34,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "3439385f09e26ddc5d144a944d19f82ff632c160110568d19227202505231de2",
+    "error": null
+  },
+  {
+    "host": "gtld-servers.net",
+    "rank": 35,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "010b144d24962a66ebc9af66f541dc67546842284d3af3b3d745c623cfe4e42e",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "trafficmanager.net",
+    "rank": 36,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "23f69190499769e624dc965d313461af117cad824ecb1818639fbf40762d7139",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "wikipedia.org",
+    "rank": 37,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "453570f638a659c02c77306d1c812e9b4e8df26c0c524cf0c2f3b5294e894f40",
+    "error": null
+  },
+  {
+    "host": "triplinkintl.com",
+    "rank": 38,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "d51cb6a8ed525083528bab9796e19b2ce3aef2d252b6bba50e332b1d28aa381b",
+    "error": "all 5 probes timed out at 10s (egress-proxy i/o timeout); no probe produced a result"
+  },
+  {
+    "host": "netflix.com",
+    "rank": 39,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "de22328fe74142d22587bb0b239229b0f67a7395d68d0fceb43e3c123f4a2ae6",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "office.net",
+    "rank": 40,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "20491b66455792f4c2176895f84d4a5ae88234fa81a2b6285e6eb2b2f8709815",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "apple-dns.net",
+    "rank": 41,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "ee20f028d557267d190dbafff9b1c93a08b86ba8e98a16301eb217cdc8514c67",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "fastly.net",
+    "rank": 42,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "091bfabb453159750b303ed33a4ed558c77296b7d2c2146139cd6ee6531196bb",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "whatsapp.net",
+    "rank": 43,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "4a3e832162c8edf29d9fe0e6fe9fb11f7d594b3dffaf1ca0cd385f803ae48bd6",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "bing.com",
+    "rank": 44,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "c1201b413e317f76a3763ba971d941c75b89b50b54f1c25d8d23bb3fee85f7b4",
+    "error": null
+  },
+  {
+    "host": "centinel-analytica.com",
+    "rank": 45,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "ae7d4438667649f3256f9623ceb8430dfa702f977cbf48f96ba767fe8aeddf4b",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "x.com",
+    "rank": 46,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "67f3beff3bb37b0db9f2256d76d6fabaa1304787a3689d09614e5aa51caaf378",
+    "error": null
+  },
+  {
+    "host": "pv-cdn.net",
+    "rank": 47,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "96794de73d687ca7838cef6609374d51a4b61d6c34d451418c5332a8e4959185",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "doubleclick.net",
+    "rank": 48,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "f7c0654d4c8290a212b38ff4f16fbdaea9f160e7f96a863987a6cf7caed0bcdc",
+    "error": null
+  },
+  {
+    "host": "googleusercontent.com",
+    "rank": 49,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "cff81863348138010cd5307e5e86093aa30c398191c032df2a8665bb1136e0dd",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "youtu.be",
+    "rank": 50,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "b65975ec4d6073005f08cdbc7c936b96f505d4e082ae88aee2a168839bfb397f",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "googlesyndication.com",
+    "rank": 51,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "5da16b625dbff0724ebd40f390e38bbd41525d03d3fba55c83dba8d59cc86fb9",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "windows.net",
+    "rank": 52,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "7c27b5d6981d7f19efeb49f5f35baf80ed56ca4c0c0843bc58d33239368e3e0d",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "pinterest.com",
+    "rank": 53,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "842d808b2004c7b24ff133f2467fd4a8678c4d2e92a83f3b43230939cb2617ca",
+    "error": null
+  },
+  {
+    "host": "microsoftonline.com",
+    "rank": 54,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "4b36756301f44a7d62ad1f421ada951cdc52a744188ac3a4fa22ee42d9a7d45c",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "cloudflare.net",
+    "rank": 55,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "7eaf4dd50e0aa1f25be1262042c89af76c93ad03d0f21eeb2f00c5559d5e501f",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "zoom.us",
+    "rank": 56,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "034258904b6097e53d2b8f7418f335fa26b6acbdd9ca7aad4110049bb5c16b17",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "icloud.com",
+    "rank": 57,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "4974c9781bff5d58d321af2af5cb1b876504d44c614fea78af6e0bdf03112e04",
+    "error": null
+  },
+  {
+    "host": "skype.com",
+    "rank": 58,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "366aabc2fb07e94113237263b07a06d3b1760da746e71aa80d81a7c9f2158ab1",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "goo.gl",
+    "rank": 59,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "db07b490ebb06d92cb493561130456509715fbb6b53b466189919d95a570fb68",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "adobe.com",
+    "rank": 60,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "74b43e187cd0429daa7656d857ae75f66ce6d3505a9e4605054df8d2af3eb775",
+    "error": null
+  },
+  {
+    "host": "wordpress.org",
+    "rank": 61,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "cac9796d3cb73cf528ab62f431749429b877b863be04254e2f98719ec8bee50a",
+    "error": null
+  },
+  {
+    "host": "w2rt6byl5nf1opmc-a.com",
+    "rank": 62,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "810b2a78102ec167abc17652647050e916f5e693e901623826a1cfefe328e672",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "whatsapp.com",
+    "rank": 63,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "649879ce0711fb8f460743e668b0b91ac8a48791f9807ca2c2d812d164547837",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "tiktok.com",
+    "rank": 64,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "2335739d3c909479f712288752db4cc2ad74beaa3204d9a1c29b0d93c973d828",
+    "error": null
+  },
+  {
+    "host": "windowsupdate.com",
+    "rank": 65,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "ca9eeaf67a1c2389b71d73e0c0d673f5499e64f040290419d264fa83cca83143",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "wa.me",
+    "rank": 66,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "b21585a73be0be77446e2f2fbfe6712a5f4fc1bdad3d577303e4ba6576427eda",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "digicert.com",
+    "rank": 67,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "1fbc0c25075933223a466cb8ad27cdbd3007fa3917c791070de78069cda683b5",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "gandi.net",
+    "rank": 68,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "384d00ddd3a614fe79ecc2691fa4d7dd2c8aff2c5c0dceb06cd953d4ac8a924d",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "gvt1.com",
+    "rank": 69,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "998730ef223a47eb7964a6a645f78c76cf32234c6690b8f2594a2d88dcdded89",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "myfritz.net",
+    "rank": 70,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "ff920731a425dae9659e2858ef0633ea9d18a96cd0751eaf08ba2165ae7500b9",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "googledomains.com",
+    "rank": 71,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "5b8ab50c34499483b47aee9b7ec22aadbab19cf59d196a310a3bade6ec115f11",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "yahoo.com",
+    "rank": 72,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "e9542efd77131a703baee903c17afab8eb9d38902af4b2fdc6efc93bd39f4475",
+    "error": null
+  },
+  {
+    "host": "lsrelayaccess.com",
+    "rank": 73,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "25e979f694f14a272df66ba3284d20bbd0b2697cdb55cd72bf8fc266d6188f8c",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "a2z.com",
+    "rank": 74,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "69b4e602b698cf1148e18a97e47c38ffa94eb89621509587579255f5ff6c463c",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "edgekey.net",
+    "rank": 75,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "ed57a13a39d2b9e9c74ef909a7088e26f7a63379a2e05465bd2f74562bfcf9cd",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "tiktokcdn.com",
+    "rank": 76,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "ea968c888026ee1e685b3f5d15ec440db8606a4938418e58614fe0f09f8df403",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "h264.io",
+    "rank": 77,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "8fe2e1282cc7f73578aec7d364c9632045a6787bca1771bd41959e5f95581444",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "spotify.com",
+    "rank": 78,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "bcccbd8f3ecce6a3b56048c1f55e5b3bd7ccdadd28b2bd436fc81f832a8e413c",
+    "error": null
+  },
+  {
+    "host": "amazonvideo.com",
+    "rank": 79,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "5d05c8e836b20509d898ddc2a14fa8daafd26545630fda15ce978796ab366f91",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "opera.com",
+    "rank": 80,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "80668ab2dc1609519331e2e93af3341a6315fdb6ba53648bbd4eceb48a58db23",
+    "error": null
+  },
+  {
+    "host": "b-cdn.net",
+    "rank": 81,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "564945e1ed5742536bd0e86ec5815ed50f36baeade5d2582e817704cb6ef85b3",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "roblox.com",
+    "rank": 82,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "cc8fec6180d5666204b7e7e4e1b7ecc0b794eb141351c280830bc0e604f11aca",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "vimeo.com",
+    "rank": 83,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "11bfcd928bbf1509aaa73cc876c221b1b7ec7cda04155ec905e1df1d8e24709e",
+    "error": null
+  },
+  {
+    "host": "aws.dev",
+    "rank": 84,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "f242172d0b3c4f0c1ce3426fdfa02d4f6c62247e3748da5baf4eaccdfdb31469",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "epicgames.com",
+    "rank": 85,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "6b6b8d0802a80dfe3b0b9045bd7aa5242f04dfa942a65393d2e310d4fd29a263",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "ntp.org",
+    "rank": 86,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "6890346c0aa407d90c1669c39849d7d5fbd38fe1a8e18ef7833086066396e676",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "baidu.com",
+    "rank": 87,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "375bccb98506eccdd10866593625682ce8d3c6cbceedc27c48aa03a469e95017",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "3gppnetwork.org",
+    "rank": 88,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "6a367ada96d5fabb6b7ef06bca26392de2405eaeb337dfb78c7e54c9eb4cfbd2",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "qq.com",
+    "rank": 89,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "1e94948ddd0d1706a529d53a858a5e53aef24a601f131e5c61ee6d09eb96739a",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "tiktokv.com",
+    "rank": 90,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "78f850ff61f38346cc76298f121446e80d46bca98a93b8c3b49e29f7498a7d5a",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "workers.dev",
+    "rank": 91,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "8708e8bcf12b0ed3b049eb08fc4491920bbd4f034a202ea9fd51b698b0a74e51",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "nginx.org",
+    "rank": 92,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "2285ac6554caef2433dcf8c478630b3678decd0226d9b7a6c470b881c9b77172",
+    "error": null
+  },
+  {
+    "host": "intuit.com",
+    "rank": 93,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "a4a1d082946f9b8c3c64afa6e490d9a0ba0f97b693e53d655ff6d9bbd84b13c3",
+    "error": null
+  },
+  {
+    "host": "cdninstagram.com",
+    "rank": 94,
+    "grade": "HYBRID-KEX-ONLY",
+    "roles": {
+      "key-exchange": "PQ",
+      "server-authentication": "CLASSICAL",
+      "client-authentication": "NOT-REQUESTED",
+      "signing": "CLASSICAL"
+    },
+    "fingerprint": "9724c189f09936930e10343ff1f8174b9f7bc92e5e13eec475ef9c8ffe4c28f8",
+    "error": null
+  },
+  {
+    "host": "mozilla.org",
+    "rank": 95,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "88775d0c26518319adf95c55f92cab576a28f1262ed85c7a2526d3c171609bf7",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "cdn77.org",
+    "rank": 96,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "114c0a526f519726c45f6de290a76ebab6120ae5f7c7afd9cdf8f643888f484e",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "f5.com",
+    "rank": 97,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "4f7e0f36fb751e66afe779f9a4de911f535ca42f5d983dbac3af8d7b19ce225f",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "blogspot.com",
+    "rank": 98,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "04cf6a8c62a4768ea2df8431b723660cbe6c1696bcc9a9987b5819652fa08949",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "t.me",
+    "rank": 99,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "5e1c1bdc4d6144d505331bac24de7adcfe87e63aeb51b1c640491bb7d5f9be2a",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  },
+  {
+    "host": "msn.com",
+    "rank": 100,
+    "grade": "UNREACHABLE",
+    "roles": {
+      "key-exchange": "UNKNOWN",
+      "server-authentication": "UNKNOWN",
+      "client-authentication": "UNKNOWN",
+      "signing": "UNKNOWN"
+    },
+    "fingerprint": "46939ad9330c6b207736da2af8431958ca0ea20aae617ef554167e364dbb2707",
+    "error": "all 5 probes transport-error (EOF via egress proxy); no probe produced a result"
+  }
+]

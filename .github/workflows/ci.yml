@@ -21,3 +21,21 @@ jobs:
         run: go test ./...
       - name: go build
         run: go build ./...
+
+  # Dogfood: the gate command runs against a real host. example.com
+  # grades HYBRID-KEX-ONLY on live scans (see README), so the gate
+  # passes at that minimum and would fail if the tool regressed to
+  # grading it lower (or could not scan it at all).
+  dogfood:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+          cache: true
+      - name: build pq-half
+        run: go build -o /tmp/pq-half ./cmd/pq-half
+      - name: gate example.com
+        run: /tmp/pq-half gate example.com --min-grade HYBRID-KEX-ONLY

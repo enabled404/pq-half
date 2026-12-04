@@ -3,12 +3,17 @@
 //	pq-half scan <host> [--port 443] [--ssh] [--ssh-port 22]
 //	                 [--timeout 10s] [--json] [--proof-bundle <dir>]
 //	                 [--signing-key <path>]
+//	pq-half gate <host> --min-grade <grade> [--port 443] [--ssh]
+//	                 [--ssh-port 22] [--timeout 10s] [--json]
+//	pq-half log append <bundle> [--log <file>]
+//	pq-half log verify [logfile]
 //	pq-half verify <bundle.json | bundle-dir>
 //	pq-half lab [--filter <name>] [--json]
 //	pq-half version
 //
 // Exit codes: scan 0 when a grade was determined, 2 when the grade is
 // UNKNOWN, 1 on usage/transport errors that prevented any probe.
+// Gate exits 0 only when the grade meets the minimum, 1 otherwise.
 package main
 
 import (
@@ -21,9 +26,11 @@ import (
 	"time"
 
 	"github.com/enabled404/pq-half/internal/bundle"
+	"github.com/enabled404/pq-half/internal/gate"
 	"github.com/enabled404/pq-half/internal/lab"
 	"github.com/enabled404/pq-half/internal/probe"
 	"github.com/enabled404/pq-half/internal/scan"
+	"github.com/enabled404/pq-half/internal/transparency"
 )
 
 func main() {
@@ -38,6 +45,10 @@ func run(args []string) int {
 	switch args[0] {
 	case "scan":
 		return runScan(args[1:])
+	case "gate":
+		return runGate(args[1:])
+	case "log":
+		return runLog(args[1:])
 	case "verify":
 		return runVerify(args[1:])
 	case "lab":
@@ -64,6 +75,10 @@ func usage(w *os.File) {
   pq-half scan <host> [--port 443] [--ssh] [--ssh-port 22]
                    [--timeout 10s] [--json] [--proof-bundle <dir>]
                    [--signing-key <path>]
+  pq-half gate <host> --min-grade <grade> [--port 443] [--ssh]
+                   [--ssh-port 22] [--timeout 10s] [--json]
+  pq-half log append <bundle> [--log <file>]
+  pq-half log verify [logfile]
   pq-half verify <bundle.json | bundle-dir>
   pq-half lab [--filter <name>] [--json]
   pq-half version
@@ -208,6 +223,165 @@ func runVerify(args []string) int {
 		return 1
 	}
 	fmt.Printf("bundle valid, fingerprint %s, verdict %s\n", r.Fingerprint, r.OverallGrade)
+	return 0
+}
+
+// runGate runs the same scan as runScan, then exits 0 only when the
+// host's overall grade meets or beats --min-grade in the strictness
+// order FULL-PQ > HYBRID-KEX-ONLY > CLASSICAL-FALLBACK >
+// SILENT-DOWNGRADE > CLASSICAL-ONLY. UNKNOWN and UNREACHABLE (the scan
+// could not run, so no grade exists) always fail. --min-grade is
+// required; an invalid value is a usage error. The human output is one
+// line: "GATE PASS: <host> grades <grade>, meets minimum <min>" (or
+// GATE FAIL with the reason). --json prints the machine-readable
+// gate.Result instead.
+func runGate(args []string) int {
+	host, rest := extractHost(args, map[string]bool{
+		"port": true, "ssh-port": true, "timeout": true, "min-grade": true,
+	})
+	fs := flag.NewFlagSet("gate", flag.ContinueOnError)
+	fs.SetOutput(os.Stderr)
+	port := fs.Int("port", 443, "TLS port")
+	ssh := fs.Bool("ssh", false, "also probe SSH")
+	sshPort := fs.Int("ssh-port", 22, "SSH port")
+	timeout := fs.Duration("timeout", 10*time.Second, "per-probe timeout")
+	asJSON := fs.Bool("json", false, "print the gate result JSON")
+	minGradeFlag := fs.String("min-grade", "", "minimum acceptable grade")
+	if err := fs.Parse(rest); err != nil {
+		return 1
+	}
+	if host == "" || fs.NArg() != 0 {
+		fmt.Fprintln(os.Stderr, "usage: pq-half gate <host> --min-grade <grade> [--port 443] [--ssh] [--ssh-port 22] [--timeout 10s] [--json]")
+		return 1
+	}
+	if *minGradeFlag == "" {
+		fmt.Fprintln(os.Stderr, "pq-half gate: --min-grade is required (one of FULL-PQ, HYBRID-KEX-ONLY, CLASSICAL-FALLBACK, SILENT-DOWNGRADE, CLASSICAL-ONLY)")
+		return 1
+	}
+	minGrade, err := gate.ParseMinGrade(*minGradeFlag)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "pq-half gate: %v\n", err)
+		return 1
+	}
+	opts := scan.Options{
+		Host:    host,
+		Port:    *port,
+		SSH:     *ssh,
+		SSHPort: *sshPort,
+		Timeout: *timeout,
+	}
+	r, err := scan.Run(context.Background(), opts)
+	if err != nil && r == nil {
+		// No scan result at all: the scan could not run.
+		res := gate.Result{
+			Host: host, Grade: "UNREACHABLE",
+			MinGrade: string(minGrade), Pass: false,
+			Reason: fmt.Sprintf("unreachable: %v, cannot meet minimum %s", err, minGrade),
+		}
+		printGateResult(res, *asJSON)
+		return 1
+	}
+	pass, reason := gate.Evaluate(r.OverallGrade, minGrade)
+	res := gate.Result{
+		Host: host, Grade: string(r.OverallGrade),
+		MinGrade: string(minGrade), Pass: pass, Reason: reason,
+	}
+	printGateResult(res, *asJSON)
+	if pass {
+		return 0
+	}
+	return 1
+}
+
+// printGateResult prints one line ("GATE PASS: ..." / "GATE FAIL: ...")
+// or the gate.Result JSON.
+func printGateResult(res gate.Result, asJSON bool) {
+	if asJSON {
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
+		_ = enc.Encode(res)
+		return
+	}
+	status := "FAIL"
+	if res.Pass {
+		status = "PASS"
+	}
+	fmt.Printf("GATE %s: %s %s\n", status, res.Host, res.Reason)
+}
+
+// runLog dispatches the transparency-log subcommands:
+//
+//	pq-half log append <bundle> [--log <file>]
+//	pq-half log verify [logfile]
+func runLog(args []string) int {
+	if len(args) == 0 {
+		fmt.Fprintln(os.Stderr, "usage: pq-half log append <bundle> [--log <file>] | pq-half log verify [logfile]")
+		return 1
+	}
+	switch args[0] {
+	case "append":
+		return runLogAppend(args[1:])
+	case "verify":
+		return runLogVerify(args[1:])
+	default:
+		fmt.Fprintf(os.Stderr, "pq-half log: unknown subcommand %q\n", args[0])
+		fmt.Fprintln(os.Stderr, "usage: pq-half log append <bundle> [--log <file>] | pq-half log verify [logfile]")
+		return 1
+	}
+}
+
+func runLogAppend(args []string) int {
+	bundlePath, rest := extractHost(args, map[string]bool{"log": true})
+	fs := flag.NewFlagSet("log append", flag.ContinueOnError)
+	fs.SetOutput(os.Stderr)
+	logPath := fs.String("log", "", "log file (default ~/.config/pq-half/log.jsonl)")
+	if err := fs.Parse(rest); err != nil {
+		return 1
+	}
+	if bundlePath == "" || fs.NArg() != 0 {
+		fmt.Fprintln(os.Stderr, "usage: pq-half log append <bundle> [--log <file>]")
+		return 1
+	}
+	e, err := transparency.Append(*logPath, bundlePath)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "pq-half log append: %v\n", err)
+		return 1
+	}
+	resolved, _ := transparency.ResolveLogPath(*logPath)
+	fmt.Printf("appended entry %d to %s: fingerprint %s, grade %s, host %s\n",
+		e.Index, resolved, e.Fingerprint, e.Grade, e.Host)
+	return 0
+}
+
+func runLogVerify(args []string) int {
+	fs := flag.NewFlagSet("log verify", flag.ContinueOnError)
+	fs.SetOutput(os.Stderr)
+	if err := fs.Parse(args); err != nil {
+		return 1
+	}
+	if fs.NArg() > 1 {
+		fmt.Fprintln(os.Stderr, "usage: pq-half log verify [logfile]")
+		return 1
+	}
+	logPath := ""
+	if fs.NArg() == 1 {
+		logPath = fs.Arg(0)
+	}
+	rep, err := transparency.Verify(logPath)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "pq-half log verify: %v\n", err)
+		return 1
+	}
+	resolved, _ := transparency.ResolveLogPath(logPath)
+	if !rep.Exists {
+		fmt.Printf("log valid: 0 entries (no log file yet at %s)\n", resolved)
+		return 0
+	}
+	if rep.Entries == 1 {
+		fmt.Println("log valid: 1 entry")
+		return 0
+	}
+	fmt.Printf("log valid: %d entries\n", rep.Entries)
 	return 0
 }
 

@@ -2,12 +2,12 @@
 //
 // It honours the standard HTTPS_PROXY / https_proxy environment (and
 // NO_PROXY) via an HTTP CONNECT tunnel. A CONNECT tunnel is
-// byte-transparent for TLS and SSH after establishment: the proxy
-// forwards the TCP stream verbatim, so the negotiated group, certificate
-// chain and KEXINIT lists the prober observes are the target's, not the
-// proxy's. Loopback targets always dial direct. The proxy host (never
-// credentials) is exposed via ProxyFor so scan results can record that a
-// tunnel was used.
+// byte-transparent only when the proxy relays the TCP stream verbatim.
+// An intercepting proxy terminates TLS itself, and then the negotiated
+// group, certificate chain and KEXINIT lists the prober observes are
+// the proxy's, not the target's. Loopback targets always dial direct.
+// The proxy host (never credentials) is exposed via ProxyFor so scan
+// results can record that a tunnel was used.
 package dial
 
 import (
